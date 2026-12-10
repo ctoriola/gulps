@@ -8,7 +8,7 @@ export default function Nav() {
   return (
     <header className="topbar">
       <p className="announce">
-        <strong>Free delivery across Abuja</strong> on orders over ₦20,000. Get 10% off your first order with code: <strong>FIRSTGULP</strong>
+        <strong>Free delivery across Abuja</strong> on orders over ₦20,000. 10% off your first order with code <strong>FIRSTGULP</strong>
       </p>
       <div className="nav">
         <nav className="nav-links" aria-label="Main">

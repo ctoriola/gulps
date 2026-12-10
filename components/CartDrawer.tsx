@@ -30,7 +30,7 @@ export default function CartDrawer() {
           <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Close" tabIndex={open ? 0 : -1}>✕</button>
         </div>
         {lines.length === 0 ? (
-          <p className="drawer-empty">Your cup is empty. Fill it from the menu.</p>
+          <p className="drawer-empty">Your order is empty. Add a coffee or a drink from the menu.</p>
         ) : (
           <ul className="drawer-lines">
             {lines.map((l) => (
@@ -56,7 +56,7 @@ export default function CartDrawer() {
           <button className="pill pill-dark pill-block" disabled={lines.length === 0} tabIndex={open ? 0 : -1}>
             Checkout
           </button>
-          <p className="drawer-note">Online ordering is on its way. In the meantime, come and find us.</p>
+          <p className="drawer-note">Online checkout is coming soon. Until then, we would be glad to serve you in the shop.</p>
         </div>
       </aside>
     </div>

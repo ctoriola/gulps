@@ -12,13 +12,13 @@ function UnnamedMenu() {
     <div className="unnamed reveal">
       <div className="unnamed-copy">
         <span className="eyebrow">New on the menu</span>
-        <h3 className="display">New on the menu. No name yet.</h3>
+        <h3 className="display">No name yet.</h3>
         <p>
-          Some drinks arrive without a name. You get the contents and the price. The name stays locked until{" "}
-          {n ? `${n} people have` : "enough people have"} scanned the QR code in the shop, or seven days have passed,
-          whichever comes first.
+          New drinks launch with their ingredients and price only. The name is made public once{" "}
+          {n ? `${n} guests have` : "enough guests have"} scanned the QR code in the shop, or after seven days, whichever
+          comes first.
         </p>
-        <p>Scan the code on the board or your sleeve to find out early. Ordering online? You&rsquo;ll see the name when we reveal it.</p>
+        <p>Scan the code on the menu board or your cup sleeve to learn it early. Online orders will show the name once it is public.</p>
         {unnamedDrink.scans !== null && n && (
           <p className="unnamed-count">
             <strong>
@@ -26,7 +26,7 @@ function UnnamedMenu() {
             </strong>
           </p>
         )}
-        <p className="unnamed-small">Contents are always listed, so you&rsquo;ll always know what&rsquo;s in it. Only the name is a secret.</p>
+        <p className="unnamed-small">Ingredients are always listed in full, so allergen and dietary information is never withheld. Only the name is.</p>
       </div>
       {d && (
         <div className="unnamed-drink">
@@ -39,7 +39,7 @@ function UnnamedMenu() {
           <p className="unnamed-contents">{unnamedDrink.contents}</p>
           <p className="unnamed-price">{naira(d.price)}</p>
           <button className="pill pill-dark pill-sm" onClick={() => add(d.id)}>
-            Order it
+            Add to order
           </button>
         </div>
       )}
@@ -53,9 +53,9 @@ export default function Menu() {
     <section id="menu" className="menu" data-stage-end>
       <div className="menu-inner">
         <div className="menu-head reveal">
-          <span className="eyebrow">The Gulpsee menu</span>
+          <span className="eyebrow">Menu</span>
           <h2 className="display">Brewed to order</h2>
-          <p>Every drink starts with the beans you just scrolled through and ends in a cup made to order.</p>
+          <p>Every drink is made with the beans you have just seen, and prepared only when you order it.</p>
         </div>
         <UnnamedMenu />
         <ul className="menu-grid">

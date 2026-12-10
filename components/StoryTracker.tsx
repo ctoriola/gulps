@@ -2,16 +2,18 @@
 
 import { useEffect, useState } from "react";
 import Lenis from "lenis";
-import { clamp, easeInOut, smooth } from "@/lib/anim";
+import { clamp, smooth } from "@/lib/anim";
 import { STAGES, story } from "@/lib/story";
 import { setLenis } from "@/lib/smooth";
 
 // Scroll-TRIGGERED story: scrolling a short way into the next section fires
 // that step, which then plays as a timed animation on its own (no need to keep
 // scrolling to "push" it along). Scrolling back past the line plays it in reverse.
-const TRIGGER = 0.2; // fire after scrolling this share of a section
+const TRIGGER = 0.05; // fire almost as soon as the next section starts moving in
 /** Seconds to play each step (index = the step being entered). */
-const STEP_SECONDS = [1.2, 1.5, 1.6, 1.7, 2.3, 1.5];
+const STEP_SECONDS = [0.9, 1.05, 1.1, 1.15, 1.5, 1.05];
+/** Starts moving at once (no slow ease-in), then settles gently. */
+const easeStep = (t: number) => 1 - Math.pow(1 - t, 3);
 
 /**
  * One frame-aligned loop drives the whole story, on every device:
@@ -66,7 +68,7 @@ export default function StoryTracker() {
       let idx = 0;
       for (let i = 1; i < tops.length - 1 && i < STAGES.length; i++) {
         const line = tops[i - 1] + TRIGGER * (tops[i] - tops[i - 1]);
-        const pad = (tops[i] - tops[i - 1]) * 0.04;
+        const pad = (tops[i] - tops[i - 1]) * 0.025;
         // Hysteresis: the active step's own line is "sticky" so hovering on it can't flicker.
         const threshold = i === current ? line - pad : i === current + 1 ? line + pad : line;
         if (y >= threshold) idx = i;
@@ -117,7 +119,7 @@ export default function StoryTracker() {
       // One step plays at its own pace; jumping several (fast fling, nav link)
       // plays them as one continuous move that never takes too long.
       const one = STEP_SECONDS[Math.max(0, Math.min(STAGES.length - 1, Math.ceil(Math.max(to, from))))];
-      dur = reduce ? 0.001 : span <= 1 ? one * Math.max(0.35, span) : Math.min(2.6, one + (span - 1) * 0.45);
+      dur = reduce ? 0.001 : span <= 1 ? one * Math.max(0.35, span) : Math.min(1.9, one + (span - 1) * 0.3);
     };
 
     let disposed = false;
@@ -129,14 +131,16 @@ export default function StoryTracker() {
       if (now - lastAdvance < 4) return; // already done this frame
       lastAdvance = now;
       const y = lenis ? lenis.scroll : window.scrollY;
-      const want = stepAt(y, step);
+      // Decide the step from where the wheel is HEADING, not where the eased
+      // scroll has got to, so the step fires the instant the user scrolls.
+      const want = stepAt(lenis ? lenis.targetScroll : y, step);
       if (stage < 0) {
         stage = from = step = want; // first frame: start where the page already is
       } else if (want !== step) {
         startTween(want, now);
       }
       const p = clamp((now - t0) / (dur * 1000));
-      stage = p >= 1 ? step : from + (step - from) * easeInOut(p);
+      stage = p >= 1 ? step : from + (step - from) * easeStep(p);
       story.target = step;
       story.stage = stage;
       applyCopy(stage);
