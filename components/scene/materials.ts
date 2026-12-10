@@ -29,6 +29,8 @@ type Patch = {
  * (vScale) so bump strength is the same for a big hero bean and a small one.
  */
 export function patchMaterial<T extends THREE.MeshStandardMaterial>(mat: T, p: Patch): T {
+  // Budget phones keep the plain material: same colours and shapes, no per-pixel noise.
+  if (getQuality().low) return mat;
   const attrs = p.attrs ?? [];
   mat.customProgramCacheKey = () => p.key;
   mat.onBeforeCompile = (shader) => {

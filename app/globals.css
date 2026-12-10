@@ -160,6 +160,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .scene-layer.ready { opacity: 1; }
 .scene-canvas { width: 100% !important; height: 100% !important; }
+/* Still renders for phones that cannot run the 3D (see SceneStills.tsx). */
+.scene-stills img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+html:not([data-stage]) .scene-stills img[data-s="0"],
+html[data-stage="0"] .scene-stills img[data-s="0"],
+html[data-stage="1"] .scene-stills img[data-s="1"],
+html[data-stage="2"] .scene-stills img[data-s="2"],
+html[data-stage="3"] .scene-stills img[data-s="3"],
+html[data-stage="4"] .scene-stills img[data-s="4"],
+html[data-stage="5"] .scene-stills img[data-s="5"] { opacity: 1; }
 .lens {
   position: fixed;
   inset: 0;

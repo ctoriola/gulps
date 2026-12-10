@@ -86,7 +86,8 @@ let cache: ReturnType<typeof build> | null = null;
 
 function build() {
   // Phones: half-size maps (4x less CPU work while the page loads, no visible difference on a small screen).
-  const k = getQuality().tier === "mobile" ? 0.5 : 1;
+  const q = getQuality();
+  const k = q.low ? 0.25 : q.tier === "mobile" ? 0.5 : 1;
   const px = (n: number) => Math.round(n * k);
   const n1 = makeNoise(64, 3);
   const n2 = makeNoise(256, 7);
