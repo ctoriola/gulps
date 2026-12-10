@@ -1,0 +1,7 @@
+Gulpsee brand colours (same values as the website)
+
+Espresso    #2B1808   logo, headlines
+Cream       #F3ECE2   page background
+Brown       #734200   buttons, accents
+Terracotta  #C7825A   highlight accent
+Logo cream  #E0D9CA   logo on dark or brown backgrounds
