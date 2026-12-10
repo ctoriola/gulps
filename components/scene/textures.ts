@@ -112,11 +112,7 @@ function build() {
     1.6,
   );
 
-  // Roasted bean: fine organic surface.
-  const beanNormal = normalMapFromHeight(px(256), px(256), (u, v) => n1(u * 48, v * 24) * 0.6 + n2(u * 64, v * 64) * 0.4, 3.0);
-  const beanRough = greyTexture(px(256), px(256), (u, v) => 0.35 + 0.35 * n1(u * 24, v * 12));
-
-  return { brushedRough, brushedNormal, powderNormal, ceramicNormal, beanNormal, beanRough };
+  return { brushedRough, brushedNormal, powderNormal, ceramicNormal };
 }
 
 export function useTextures() {

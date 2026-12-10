@@ -17,7 +17,7 @@ export function getQuality() {
   }
   cached =
     tier === "mobile"
-      ? { tier, grounds: 2200, beanDetail: 48, envRes: 256, hdri: "/hdri/studio_small_09_512.hdr" }
-      : { tier, grounds: 3800, beanDetail: 72, envRes: 512, hdri: "/hdri/studio_small_09_1k.hdr" };
+      ? { tier, grounds: 2200, beanDetail: 96, envRes: 256, hdri: "/hdri/studio_small_09_512.hdr" }
+      : { tier, grounds: 3800, beanDetail: 144, envRes: 512, hdri: "/hdri/studio_small_09_1k.hdr" };
   return cached;
 }

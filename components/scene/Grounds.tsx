@@ -99,7 +99,7 @@ export function Grounds() {
         .replace("#include <common>", "#include <common>\nvarying float vShade;")
         .replace(
           "vec4 diffuseColor = vec4( diffuse, opacity );",
-          "vec4 diffuseColor = vec4( mix(vec3(0.13,0.065,0.025), vec3(0.42,0.25,0.12), vShade), opacity );",
+          "vec4 diffuseColor = vec4( mix(vec3(0.085,0.042,0.018), vec3(0.3,0.17,0.08), vShade * vShade), opacity );",
         );
     };
     return m;

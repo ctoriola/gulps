@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { seg } from "@/lib/anim";
 import { story } from "@/lib/story";
-import { createBeanGeometry } from "./geometry";
+import { createBeanGeometry, createToothedSurface } from "./geometry";
+import { tintBeans } from "./Beans";
 import { useMaterials } from "./materials";
 import { live } from "./director";
 
@@ -94,8 +95,14 @@ export function Grinder() {
   const burr = useRef<THREE.Group>(null);
   const pile = useRef<THREE.InstancedMesh>(null);
   const root = useRef<THREE.Group>(null);
-  const beanGeo = useMemo(() => createBeanGeometry(16), []);
+  const beanGeo = useMemo(() => createBeanGeometry(20), []);
 
+  // Conical burr (spins) and the toothed outer ring burr around it.
+  const burrGeo = useMemo(
+    // Wide at the bottom where the grinding happens, narrowing to the top where the beans feed in.
+    () => createToothedSurface((v) => 0.07 + 0.36 * Math.pow(1 - v, 0.8), (v) => -0.32 + 0.5 * v, 14, 0.55, 0.16),
+    [],
+  );
   const hopperGeo = useMemo(() => {
     const pts: THREE.Vector2[] = [];
     for (let i = 0; i <= 24; i++) {
@@ -105,9 +112,27 @@ export function Grinder() {
     return new THREE.LatheGeometry(pts, 64);
   }, []);
 
-  // Fill the hopper with beans once.
-  const placed = useRef(false);
-  const dummy = useMemo(() => new THREE.Object3D(), []);
+  // Fill the hopper with beans once, before the first frame.
+  useLayoutEffect(() => {
+    const mesh = pile.current;
+    if (!mesh) return;
+    const d = new THREE.Object3D();
+    let r = 4242;
+    const rand = () => ((r = (r * 16807) % 2147483647) - 1) / 2147483646;
+    for (let i = 0; i < HOPPER_BEANS; i++) {
+      const a = rand() * Math.PI * 2;
+      const rr = Math.sqrt(rand()) * 0.5;
+      const y = 0.62 + Math.pow(rand(), 0.8) * 0.62;
+      d.position.set(Math.cos(a) * rr, y, Math.sin(a) * rr);
+      d.rotation.set(rand() * 6, rand() * 6, rand() * 6);
+      const k = 0.11 + rand() * 0.02;
+      d.scale.set(k * (0.92 + rand() * 0.16), k, k * (0.9 + rand() * 0.2));
+      d.updateMatrix();
+      mesh.setMatrixAt(i, d.matrix);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+    tintBeans(mesh, HOPPER_BEANS, 5);
+  }, []);
 
   useFrame((state, dt) => {
     const e = live.explode;
@@ -134,20 +159,6 @@ export function Grinder() {
       burr.current.rotation.y += dt * spin;
     }
     if (pile.current) {
-      if (!placed.current) {
-        for (let i = 0; i < HOPPER_BEANS; i++) {
-          const a = Math.random() * Math.PI * 2;
-          const r = Math.sqrt(Math.random()) * 0.5;
-          const y = 0.62 + Math.pow(Math.random(), 0.8) * 0.62;
-          dummy.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
-          dummy.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
-          dummy.scale.setScalar(0.11 + Math.random() * 0.02);
-          dummy.updateMatrix();
-          pile.current.setMatrixAt(i, dummy.matrix);
-        }
-        pile.current.instanceMatrix.needsUpdate = true;
-        placed.current = true;
-      }
       // Beans settle as they are ground.
       pile.current.position.y = -0.3 * seg(s, 1.2, 3.2) + Math.sin(state.clock.elapsedTime * 40) * 0.004 * (s > 1.2 && s < 3.2 ? 1 : 0);
     }
@@ -164,14 +175,22 @@ export function Grinder() {
 
       {/* Burr set, revealed when the body opens */}
       <group ref={burr} position={[0, 0.02, 0]}>
-        <mesh rotation={[Math.PI, 0, 0]} material={m.darkSteel} castShadow receiveShadow>
-          <coneGeometry args={[0.42, 0.55, 18, 3]} />
+        <mesh geometry={burrGeo} material={m.burrSteel} castShadow />
+        {/* drive nut on top of the burr */}
+        <mesh position={[0, 0.19, 0]} material={m.burrSteel}>
+          <cylinderGeometry args={[0.07, 0.09, 0.03, 32]} />
         </mesh>
-        <mesh position={[0, -0.05, 0]} material={m.darkSteel}>
-          <cylinderGeometry args={[0.55, 0.36, 0.3, 24, 1, true]} />
+        <mesh position={[0, 0.225, 0]} material={m.steel}>
+          <cylinderGeometry args={[0.05, 0.05, 0.04, 6]} />
         </mesh>
-        <mesh position={[0, 0.18, 0]} material={m.steel}>
-          <torusGeometry args={[0.5, 0.05, 12, 48]} />
+      </group>
+      {/* Outer ring burr (fixed) */}
+      <group position={[0, 0.02, 0]}>
+        <mesh position={[0, -0.2, 0]} material={m.burrSteel}>
+          <cylinderGeometry args={[0.5, 0.48, 0.12, 96, 1, true]} />
+        </mesh>
+        <mesh position={[0, -0.14, 0]} rotation={[Math.PI / 2, 0, 0]} material={m.steel}>
+          <torusGeometry args={[0.5, 0.022, 12, 96]} />
         </mesh>
       </group>
 
