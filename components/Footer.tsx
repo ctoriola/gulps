@@ -86,7 +86,7 @@ export default function Footer() {
           <div className="footer-brand">
             <Image src="/brand/wordmark-espresso.png" alt="Gulpsee" width={1200} height={643} className="footer-logo" />
             <p className="footer-tag">
-              Poured by hand in {shop.city}. Worth every gulp.
+              Specialty coffee, poured by hand in {shop.city}, beside {gallery.name}.
             </p>
             <p className="footer-hours">
               {shop.hours}
@@ -119,7 +119,7 @@ export default function Footer() {
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Gulpsee Coffee. All rights reserved.</span>
           <span>
-            Brewed with <span className="footer-heart" aria-label="love">♥</span> in {shop.city}
+            Made in {shop.city}
           </span>
         </div>
       </div>

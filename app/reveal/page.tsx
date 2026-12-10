@@ -5,7 +5,7 @@ import { unnamedDrink } from "@/lib/content";
 // QR landing page for the Unnamed Menu. Not linked from the site: only people
 // who scan the code on the board or a cup sleeve land here.
 export const metadata: Metadata = {
-  title: "You're one of the first to know · Gulpsee",
+  title: "You're among the first to know · Gulpsee",
   robots: { index: false, follow: false },
 };
 
@@ -20,13 +20,13 @@ export default function Reveal() {
         <Image src="/brand/wordmark-espresso.png" alt="Gulpsee" width={1200} height={643} className="reveal-logo" priority />
       </a>
       <span className="eyebrow">{unnamedDrink.contents}</span>
-      <h1 className="display">You&rsquo;re one of the first to know.</h1>
+      <h1 className="display">You&rsquo;re among the first to know.</h1>
       <p className="reveal-name">
-        It&rsquo;s called <strong>{name ?? "[Name]"}</strong>.
+        Its name is <strong>{name ?? "[Name]"}</strong>.
       </p>
       <p>
-        Everyone else finds out {when || "soon"}
-        {when.includes(" or ") ? ", whichever comes first" : ""}. Until then, this stays between us.
+        It will be announced publicly {when || "soon"}
+        {when.includes(" or ") ? ", whichever comes first" : ""}. Until then, consider it shared in confidence.
       </p>
       <a href="/#menu" className="pill pill-dark">See the menu</a>
     </main>

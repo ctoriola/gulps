@@ -2,7 +2,7 @@
 
 import { useCart } from "@/lib/cart";
 import { coffees, type Product } from "@/lib/products";
-import { pairings } from "@/lib/content";
+import { gallery, pairings } from "@/lib/content";
 
 /** The cup in focus; the artwork behind it blurred beyond recognition. */
 function PairingArt({ p }: { p: Product }) {
@@ -32,7 +32,7 @@ function Card({ p, side }: { p: Product; side: string }) {
       <h3>{p.name}</h3>
       <p className="p-detail">{p.detail}</p>
       <p className="p-notes">{p.notes}</p>
-      <p className="p-lock">Pairing: not yet revealed.</p>
+      <p className="p-lock">Pairing to be revealed</p>
       <button className="pill pill-dark pill-sm pill-block" onClick={() => add(p.id)}>
         Order this coffee
       </button>
@@ -45,9 +45,9 @@ export default function Shop() {
     <section id="sip" className="stage stage-shop" data-stage="5">
       <div className="shop-inner">
         <div className="shop-head reveal">
-          <span className="eyebrow clue">Now you know what&rsquo;s in it.</span>
+          <span className="eyebrow">05 &middot; The sip</span>
           <h2 className="display shop-title">Now taste it.</h2>
-          <p className="shop-sub">Then go and see what it belongs next to.</p>
+          <p className="shop-sub">Each of our coffees is paired with a work at {gallery.name}, the gallery next door.</p>
           <div className="cta-row">
             <a href="#menu" className="pill pill-dark">Order now</a>
             <a href="#pairings" className="pill pill-outline">See the Pairings</a>
@@ -60,13 +60,13 @@ export default function Shop() {
         </div>
         <div className="pairings-copy reveal">
           <h3 className="display">The Pairings</h3>
-          <p>Every coffee here has an artwork it belongs next to. You can&rsquo;t see which one yet.</p>
+          <p>Every coffee on this page has been matched with an artwork from {gallery.name}. The matches are not public yet.</p>
           <p>
             {pairings.revealWhen
-              ? `They’re revealed ${pairings.revealWhen}. Until then, you have the tasting notes and a hunch.`
-              : "Until they’re revealed, you have the tasting notes and a hunch."}
+              ? `The Pairings will be revealed ${pairings.revealWhen}. Until then, the tasting notes are your guide.`
+              : "Until the Pairings are revealed, the tasting notes are your guide."}
           </p>
-          <p className="pairings-close">Order the coffee now. The piece can wait.</p>
+          <p className="pairings-close">Order the coffee today. The artwork will follow.</p>
         </div>
       </div>
     </section>

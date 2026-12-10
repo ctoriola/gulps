@@ -10,21 +10,22 @@ export default function Story() {
           <h2 className="display">Gulp. See.</h2>
           <div className="info-cols">
             <p>
-              Two verbs. There are two ways to find something out: put it in your mouth, or put it in front of your
-              eyes. Gulpsee is a coffee shop built for both.
+              Our name is two verbs, and two ways of finding something out: by tasting and by looking. Gulpsee is a
+              coffee shop built for both.
             </p>
-            <p>Gulp to taste what&rsquo;s in the cup. See what&rsquo;s on the wall. Neither is complete without the other.</p>
-            <p>We don&rsquo;t tell you what to think of a coffee. We show you what&rsquo;s in it, and leave the rest to you.</p>
+            <p>Taste what is in the cup, then see what is on the wall next door. Each is better for the other.</p>
+            <p>We don&rsquo;t tell you what to think of a coffee. We show you what goes into it, and leave the judgement to you.</p>
           </div>
         </div>
       </section>
 
       <section id="gallery" className="info info-gallery">
         <div className="info-inner reveal">
-          <span className="eyebrow">{gallery.name}</span>
+          <span className="eyebrow">The gallery</span>
           <h2 className="display">Our neighbour in art.</h2>
           <p className="info-lead">
-            {gallery.name} is a contemporary art gallery showing mostly Nigerian artists.
+            {gallery.name} is a contemporary art gallery showing mostly Nigerian artists. Each of our coffees is paired
+            with a work on its walls.
             {gallery.directions ? ` ${gallery.directions}` : ""}
             {gallery.receiptTerms ? ` Bring your Gulpsee receipt: ${gallery.receiptTerms}.` : ""}
           </p>
@@ -41,8 +42,8 @@ export default function Story() {
           <span className="eyebrow">Visit</span>
           <h2 className="display">Smell it at the door.</h2>
           <p className="info-lead">
-            Put your hand in the bowl of beans at the counter. Taste what&rsquo;s in your cup. Then go and see
-            what&rsquo;s on the wall.
+            Start with the bowl of beans at the counter. Taste what is in your cup. Then step next door and see what
+            is on the wall.
           </p>
           <div className="visit-details">
             <p>{shop.hours}</p>
