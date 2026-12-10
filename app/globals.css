@@ -535,10 +535,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--ink);
 }
 .footer-scene {
-  display: block;
+  position: relative;
   width: 100%;
-  height: clamp(240px, 36vw, 520px);
+  height: clamp(300px, 46vw, 660px);
+  overflow: hidden;
 }
+/* Coffee farm at golden hour; keeps the berry branches at the top in frame. */
+.footer-photo { object-fit: cover; object-position: center 30%; }
+/* Soft edge into the section above, and a long fade into the footer below. */
+.footer-scene::before,
+.footer-scene::after { content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
+.footer-scene::before { top: 0; height: 14%; background: linear-gradient(var(--footer-bg), transparent); }
+.footer-scene::after { bottom: -1px; height: 42%; background: linear-gradient(transparent, var(--footer-bg) 92%); }
 .footer-inner {
   max-width: 1200px;
   margin: 0 auto;

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import FooterScene from "./FooterScene";
 import { gallery, shop } from "@/lib/content";
 
 const P = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" } as const;
@@ -80,7 +79,9 @@ const columns = [
 export default function Footer() {
   return (
     <footer id="contact" className="footer">
-      <FooterScene />
+      <div className="footer-scene" aria-hidden="true">
+        <Image src="/footer/coffee-farm.jpg" alt="" fill sizes="100vw" className="footer-photo" />
+      </div>
       <div className="footer-inner">
         <div className="footer-main">
           <div className="footer-brand">
