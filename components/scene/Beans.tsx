@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { easeIn, easeOut, lerp, seg } from "@/lib/anim";
@@ -12,11 +12,29 @@ import { HERO_Y, HOPPER_DROP_Y, live } from "./director";
 
 const RAIN = 26;
 
+/**
+ * No two roasted beans are the same colour: give each instance its own roast
+ * tint (slightly lighter/darker, warmer/cooler). Called before the first frame
+ * so the shader is compiled with instance colours from the start.
+ */
+export function tintBeans(mesh: THREE.InstancedMesh, count: number, seed = 1) {
+  let r = seed * 7919;
+  const rand = () => ((r = (r * 16807) % 2147483647) - 1) / 2147483646;
+  const c = new THREE.Color();
+  for (let i = 0; i < count; i++) {
+    const v = 0.78 + rand() * 0.36;
+    const warm = (rand() - 0.5) * 0.12;
+    c.setRGB(v * (1 + warm), v, v * (1 - warm * 1.5));
+    mesh.setColorAt(i, c);
+  }
+  if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+}
+
 /** The hero bean, plus a shower of beans that follows it into the grinder. */
 export function Beans() {
   const m = useMaterials();
   const heroGeo = useMemo(() => createBeanGeometry(getQuality().beanDetail), []);
-  const smallGeo = useMemo(() => createBeanGeometry(20), []);
+  const smallGeo = useMemo(() => createBeanGeometry(28), []);
   const hero = useRef<THREE.Mesh>(null);
   const rain = useRef<THREE.InstancedMesh>(null);
   const dummy = useMemo(() => new THREE.Object3D(), []);
@@ -34,6 +52,10 @@ export function Beans() {
       })),
     [],
   );
+
+  useLayoutEffect(() => {
+    if (rain.current) tintBeans(rain.current, RAIN, 3);
+  }, []);
 
   useFrame((state) => {
     const s = story.stage;
@@ -118,24 +140,27 @@ function BeanPiles({ geo }: { geo: THREE.BufferGeometry }) {
   const lm = useRef<THREE.InstancedMesh>(null);
   const rm = useRef<THREE.InstancedMesh>(null);
   const layouts = useMemo(() => [scatter(PILE, 1.35, 11), scatter(PILE, 1.35, 29)], []);
-  const placed = useRef(false);
+  useLayoutEffect(() => {
+    const d = new THREE.Object3D();
+    [lm.current, rm.current].forEach((mesh, k) => {
+      if (!mesh) return;
+      let r = 101 + k * 37;
+      const rand = () => ((r = (r * 16807) % 2147483647) - 1) / 2147483646;
+      layouts[k].forEach((p, i) => {
+        d.position.set(p.x, p.y, p.z);
+        d.rotation.set(p.rx, p.ry, p.rz);
+        // each bean slightly longer, rounder or flatter than its neighbours
+        d.scale.set(p.s * (0.92 + rand() * 0.16), p.s * (0.9 + rand() * 0.2), p.s * (0.9 + rand() * 0.18));
+        d.updateMatrix();
+        mesh.setMatrixAt(i, d.matrix);
+      });
+      mesh.count = layouts[k].length;
+      mesh.instanceMatrix.needsUpdate = true;
+      tintBeans(mesh, layouts[k].length, 11 + k);
+    });
+  }, [layouts]);
 
   useFrame((state) => {
-    if (!placed.current && lm.current && rm.current) {
-      const d = new THREE.Object3D();
-      [lm.current, rm.current].forEach((mesh, k) => {
-        layouts[k].forEach((p, i) => {
-          d.position.set(p.x, p.y, p.z);
-          d.rotation.set(p.rx, p.ry, p.rz);
-          d.scale.setScalar(p.s);
-          d.updateMatrix();
-          mesh.setMatrixAt(i, d.matrix);
-        });
-        mesh.count = layouts[k].length;
-        mesh.instanceMatrix.needsUpdate = true;
-      });
-      placed.current = true;
-    }
     const w = live.heroHalfW;
     const k = live.mobile ? 0.5 : 1;
     // On phones the copy fills the top half, so the piles sit lower, beside the bean.

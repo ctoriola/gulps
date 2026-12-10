@@ -120,6 +120,25 @@ function Pauser() {
   return null;
 }
 
+/** Studio lighting: a real photo-studio HDRI for reflections, plus warm softboxes. */
+export function Lighting({ mobile, hdri, envRes }: { mobile: boolean; hdri: string; envRes: number }) {
+  return (
+    <>
+      <ambientLight intensity={mobile ? 0.3 : 0.15} color="#ffe8d2" />
+      <KeyLight shadows={!mobile} />
+      <directionalLight position={[5, 2, 4]} intensity={0.55} color="#ffd9b3" />
+      <directionalLight position={[0, 3, -6]} intensity={0.9} color="#fff4e6" />
+      <Environment files={hdri} environmentIntensity={0.85} resolution={envRes}>
+        <Lightformer form="rect" intensity={2.5} color="#ffe0bd" position={[-5, 2, 3]} rotation-y={Math.PI / 2.5} scale={[4, 6, 1]} />
+        {/* big overhead + front softboxes so polished steel reads bright, not dark */}
+        <Lightformer form="rect" intensity={3} color="#ffffff" position={[0, 6, 1]} rotation-x={Math.PI / 2} scale={[10, 6, 1]} />
+        <Lightformer form="rect" intensity={1.6} color="#fff6ec" position={[0, 1, 7]} scale={[12, 4, 1]} />
+        <Lightformer form="rect" intensity={1.2} color="#c98a62" position={[5, -1, 2]} rotation-y={-Math.PI / 2} scale={[6, 3, 1]} />
+      </Environment>
+    </>
+  );
+}
+
 export default function Scene() {
   const q = useMemo(() => getQuality(), []);
   const mobile = q.tier === "mobile";
@@ -151,18 +170,7 @@ export default function Scene() {
       <Director />
       <Pauser />
 
-      {/* Lighting: real photo-studio HDRI for reflections, plus warm softboxes. */}
-      <ambientLight intensity={mobile ? 0.3 : 0.15} color="#ffe8d2" />
-      <KeyLight shadows={!mobile} />
-      <directionalLight position={[5, 2, 4]} intensity={0.55} color="#ffd9b3" />
-      <directionalLight position={[0, 3, -6]} intensity={0.9} color="#fff4e6" />
-      <Environment files={q.hdri} environmentIntensity={0.85} resolution={q.envRes}>
-        <Lightformer form="rect" intensity={2.5} color="#ffe0bd" position={[-5, 2, 3]} rotation-y={Math.PI / 2.5} scale={[4, 6, 1]} />
-        {/* big overhead + front softboxes so polished steel reads bright, not dark */}
-        <Lightformer form="rect" intensity={3} color="#ffffff" position={[0, 6, 1]} rotation-x={Math.PI / 2} scale={[10, 6, 1]} />
-        <Lightformer form="rect" intensity={1.6} color="#fff6ec" position={[0, 1, 7]} scale={[12, 4, 1]} />
-        <Lightformer form="rect" intensity={1.2} color="#c98a62" position={[5, -1, 2]} rotation-y={-Math.PI / 2} scale={[6, 3, 1]} />
-      </Environment>
+      <Lighting mobile={mobile} hdri={q.hdri} envRes={q.envRes} />
 
       <Root>
         <Beans />
