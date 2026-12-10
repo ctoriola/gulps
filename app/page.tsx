@@ -6,6 +6,7 @@ import Menu from "@/components/Menu";
 import CartDrawer from "@/components/CartDrawer";
 import Footer from "@/components/Footer";
 import Story from "@/components/Story";
+import Preloader from "@/components/Preloader";
 import { Icon, type IconName } from "@/components/Icons";
 
 type Callout = { icon: IconName; title: string; body: string };
@@ -94,6 +95,7 @@ function CalloutBlock({ c, side }: { c: Callout; side: "left" | "right" }) {
 export default function Home() {
   return (
     <>
+      <Preloader />
       <Nav />
       <SceneMount />
       <StoryTracker />
