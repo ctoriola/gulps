@@ -139,13 +139,41 @@ export function Lighting({ mobile, hdri, envRes }: { mobile: boolean; hdri: stri
   );
 }
 
-export default function Scene() {
+/**
+ * Last line of defence for slow phones: if the frame rate stays very low even at
+ * the lowest resolution, hand over to the still images (no stutter, no battery
+ * drain), and remember to start in budget mode next visit.
+ */
+function Watchdog({ atFloor, onGiveUp }: { atFloor: boolean; onGiveUp: () => void }) {
+  const acc = useRef({ t: 0, frames: 0, strikes: 0, warm: 0 });
+  useFrame((_, dt) => {
+    const a = acc.current;
+    // Ignore the first seconds (shader compile, preloader) and hidden-tab gaps.
+    if (dt > 0.5) return;
+    a.warm += dt;
+    if (a.warm < 4 || !atFloor) {
+      a.t = a.frames = 0;
+      return;
+    }
+    a.t += dt;
+    a.frames++;
+    if (a.t >= 2) {
+      const fps = a.frames / a.t;
+      a.strikes = fps < 20 ? a.strikes + 1 : 0;
+      a.t = a.frames = 0;
+      if (a.strikes >= 2) onGiveUp();
+    }
+  });
+  return null;
+}
+
+export default function Scene({ onGiveUp }: { onGiveUp: () => void }) {
   const q = useMemo(() => getQuality(), []);
   const mobile = q.tier === "mobile";
   // Quality adapts ONLY through resolution. Anything that changes shaders
   // (shadow samples, AO settings) is fixed, because swapping it at runtime
   // recompiles every material and freezes the page for up to a second.
-  const maxDpr = Math.min(window.devicePixelRatio || 1, mobile ? 2 : 1.75);
+  const { maxDpr, minDpr } = q;
   const [dpr, setDpr] = useState(maxDpr);
 
   return (
@@ -154,18 +182,21 @@ export default function Scene() {
       dpr={dpr}
       shadows={!mobile}
       camera={{ fov: 35, position: [0, 4.2, 10], near: 0.1, far: 100 }}
-      gl={{ antialias: mobile, alpha: true, powerPreference: "high-performance", stencil: false }}
+      gl={{ antialias: mobile && !q.low, alpha: true, powerPreference: "high-performance", stencil: false }}
       onCreated={({ gl }) => {
         gl.setClearColor(0x000000, 0);
         // Without the post-processing stack, tone-map in the main render instead.
         if (mobile) gl.toneMapping = THREE.NeutralToneMapping;
+        // A lost GPU context (phone under memory pressure) falls back to the stills.
+        gl.domElement.addEventListener("webglcontextlost", onGiveUp, { once: true });
       }}
     >
       <PerformanceMonitor
         flipflops={3}
         onIncline={() => setDpr((d) => Math.min(maxDpr, d + 0.25))}
-        onDecline={() => setDpr((d) => Math.max(1, d - 0.25))}
+        onDecline={() => setDpr((d) => Math.max(minDpr, d - 0.25))}
       />
+      {mobile && <Watchdog atFloor={dpr <= minDpr} onGiveUp={onGiveUp} />}
       {!mobile && <SoftShadows size={28} samples={10} focus={0.6} />}
       <Director />
       <Pauser />

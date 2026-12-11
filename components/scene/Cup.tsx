@@ -9,7 +9,8 @@ import { live } from "./director";
 import { getQuality } from "@/lib/quality";
 import { NOISE } from "./glsl";
 
-const WISPS = 3;
+const LOW = getQuality().low;
+const WISPS = LOW ? 2 : 3;
 
 /** Thin, curling wisps of steam: scrolling 3D noise inside a soft, swaying column. */
 function makeSteamMaterial(seed: number) {
@@ -31,7 +32,7 @@ function makeSteamMaterial(seed: number) {
                   + sin(y * 9.0 - uTime * 1.3 + uSeed) * 0.025 * y;
         float width = 0.05 + 0.2 * y;
         float column = exp(-pow(x / width, 2.0));
-        float n = gFbm(vec3(x * 5.0, y * 2.6 - uTime * 0.45, uSeed * 7.0 + uTime * 0.05), 4);
+        float n = gFbm(vec3(x * 5.0, y * 2.6 - uTime * 0.45, uSeed * 7.0 + uTime * 0.05), ${LOW ? 2 : 4});
         float wisps = smoothstep(0.45, 0.95, n);
         float fade = smoothstep(0.0, 0.12, y) * (1.0 - smoothstep(0.45, 1.0, y));
         float a = column * wisps * fade * uOpacity;
