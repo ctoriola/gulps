@@ -1045,6 +1045,12 @@ body {
   box-shadow: var(--rim), calc(var(--lx) * 2px) calc(var(--ly) * 4px) 8px -4px rgba(var(--shade), 0.25);
 }
 .wall-label strong { color: var(--ink); font-size: 0.8rem; }
+.wall-label em { color: var(--ink); font-family: var(--font-display), Georgia, serif; font-size: 0.86rem; }
+.frame-canvas img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+a.frame { display: block; transition: transform 0.35s ease, box-shadow 0.35s ease; }
+a.frame:hover { transform: translateY(-3px); }
+/* A real painting needs less mat than the placeholder. */
+a.frame .frame-mat { padding: 9%; }
 
 /* Visit: the cup, steaming, with today's hours. */
 .visit-address { font-style: normal; color: var(--muted); margin: 0 0 1.6rem; line-height: 1.7; }

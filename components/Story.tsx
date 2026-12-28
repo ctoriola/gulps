@@ -3,6 +3,7 @@ import OpenNow from "./OpenNow";
 
 /** Our story, the gallery next door, and how to find us (content strategy, section 09). */
 export default function Story() {
+  const art = gallery.featured;
   return (
     <>
       <section id="story" className="info info-story">
@@ -52,22 +53,48 @@ export default function Story() {
               </a>
             )}
           </div>
-          <figure className="wall reveal" aria-hidden="true">
-            <span className="wall-spot" />
-            <div className="frame">
-              <div className="frame-mat">
-                <div className="frame-canvas">
-                  <span className="fc-blob fc-a" />
-                  <span className="fc-blob fc-b" />
-                  <span className="fc-blob fc-c" />
+          <figure className="wall reveal">
+            <span className="wall-spot" aria-hidden="true" />
+            {art ? (
+              <a
+                className="frame"
+                href={art.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ aspectRatio: `${art.width} / ${art.height}` }}
+              >
+                <div className="frame-mat">
+                  <div className="frame-canvas">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={art.image} alt={`${art.title} by ${art.artist}`} width={art.width} height={art.height} loading="lazy" decoding="async" />
+                  </div>
+                </div>
+              </a>
+            ) : (
+              <div className="frame" aria-hidden="true">
+                <div className="frame-mat">
+                  <div className="frame-canvas">
+                    <span className="fc-blob fc-a" />
+                    <span className="fc-blob fc-b" />
+                    <span className="fc-blob fc-c" />
+                  </div>
                 </div>
               </div>
-            </div>
-            <div className="wall-label">
-              <strong>Pairing no. 1</strong>
-              <span>Artist and work to be revealed{pairings.revealWhen ? ` ${pairings.revealWhen}` : ""}.</span>
-              <span>On view at {gallery.name}.</span>
-            </div>
+            )}
+            {art ? (
+              <figcaption className="wall-label">
+                <strong>{art.artist}</strong>
+                <em>{art.title}</em>
+                <span>{art.medium}</span>
+                <span>On view at {gallery.name}</span>
+              </figcaption>
+            ) : (
+              <figcaption className="wall-label">
+                <strong>Pairing no. 1</strong>
+                <span>Artist and work to be revealed{pairings.revealWhen ? ` ${pairings.revealWhen}` : ""}.</span>
+                <span>On view at {gallery.name}.</span>
+              </figcaption>
+            )}
           </figure>
         </div>
       </section>

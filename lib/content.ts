@@ -20,7 +20,18 @@ export const shop = {
 export const gallery = {
   name: "Hare and Grouse",
   /** Gallery website or Instagram, for the "Visit Hare and Grouse" button. */
-  url: null as string | null,
+  url: "https://www.hareandgrouse.com" as string | null,
+  /** A work from the gallery, shown framed in the gallery section (image in public/gallery).
+   *  Set to null to fall back to the abstract placeholder. */
+  featured: {
+    title: "After Rain",
+    artist: "Awesu Gofar",
+    medium: "Acrylic on stretched canvas",
+    image: "/gallery/after-rain-awesu-gofar.webp",
+    width: 639,
+    height: 860,
+    url: "https://www.hareandgrouse.com/product.html?id=after-rain",
+  } as null | { title: string; artist: string; medium: string; image: string; width: number; height: number; url: string },
   /** [How to get from Gulpsee to the gallery.] */
   directions: null as string | null,
   /** [entry terms, to be agreed] for the receipt stub, e.g. "free entry". */
