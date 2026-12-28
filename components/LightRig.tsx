@@ -13,7 +13,7 @@ import { useEffect } from "react";
  * CSS reads --lx / --ly (shadow direction and length, see globals.css). Phones
  * keep the fixed defaults set in CSS, so nothing runs while they scroll.
  */
-const LIT = ".p-card, .pill, .round-btn, .unnamed, .unnamed-drink, .pairings-copy, .callout-icon, .footer-social a, .bag, .frame, .wall-label, .hours-card, .verb";
+const LIT = ".p-card, .pill, .round-btn, .unnamed, .unnamed-drink, .pairings-copy, .callout-icon, .footer-social a, .bag, .frame, .plaque, .hours-card, .verb";
 // Light position as a fraction of the viewport (x from the left, y from the top).
 const LIGHT_X = 0.32;
 const LIGHT_Y = -0.9;

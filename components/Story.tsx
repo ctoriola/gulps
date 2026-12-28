@@ -81,20 +81,19 @@ export default function Story() {
                 </div>
               </div>
             )}
-            {art ? (
-              <figcaption className="wall-label">
-                <strong>{art.artist}</strong>
-                <em>{art.title}</em>
-                <span>{art.medium}</span>
-                <span>On view at {gallery.name}</span>
-              </figcaption>
-            ) : (
-              <figcaption className="wall-label">
-                <strong>Pairing no. 1</strong>
-                <span>Artist and work to be revealed{pairings.revealWhen ? ` ${pairings.revealWhen}` : ""}.</span>
-                <span>On view at {gallery.name}.</span>
-              </figcaption>
-            )}
+            <figcaption className="plaque">
+              {art ? (
+                <>
+                  <span className="plaque-artist">{art.artist}</span>
+                  <span className="plaque-title">{art.title}</span>
+                </>
+              ) : (
+                <>
+                  <span className="plaque-artist">Pairing no. 1</span>
+                  <span className="plaque-title">To be revealed{pairings.revealWhen ? ` ${pairings.revealWhen}` : ""}</span>
+                </>
+              )}
+            </figcaption>
           </figure>
         </div>
       </section>
