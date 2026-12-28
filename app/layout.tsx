@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, DM_Sans } from "next/font/google";
 import { CartProvider } from "@/lib/cart";
+import LightRig from "@/components/LightRig";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <CartProvider>{children}</CartProvider>
+        <LightRig />
       </body>
     </html>
   );
