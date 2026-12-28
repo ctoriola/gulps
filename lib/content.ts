@@ -5,6 +5,12 @@
 export const shop = {
   city: "Abuja",
   hours: "Mon to Fri 7am to 8pm | Sat and Sun 8am to 9pm",
+  /** The same hours, day by day (0 = Sunday), for the "Open now" card. Keep in step with `hours`. */
+  week: [
+    { label: "Monday to Friday", days: [1, 2, 3, 4, 5], open: 7, close: 20 },
+    { label: "Saturday and Sunday", days: [0, 6], open: 8, close: 21 },
+  ],
+  timeZone: "Africa/Lagos",
   address: ["El-pantomath Park", "14B Accra St, Wuse, Abuja 900285", "Federal Capital Territory, Nigeria"],
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=" +
